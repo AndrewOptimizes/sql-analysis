@@ -17,3 +17,27 @@ SELECT agencies.agency_name, open_requests.still_open
 FROM open_requests
 JOIN agencies ON open_requests.agency = agencies.agency
 ORDER BY open_requests.still_open DESC;
+
+-- Q3: Which boroughs file the most requests?
+SELECT borough, count(*) as total_requests
+FROM requests
+WHERE borough <> 'Unspecified'
+GROUP BY borough
+ORDER BY total_requests DESC;
+
+
+-- Q4: What are the 10 most common complaints?
+SELECT complaint_type , count(*) as total_requests
+FROM requests
+GROUP BY complaint_type
+ORDER BY total_requests DESC
+LIMIT 10;
+
+-- Q5: How many requests does an average agency get?
+WITH agency_totals AS (
+        SELECT agency , count(*) as total_requests
+        FROM requests
+        GROUP BY agency
+        )
+SELECT round(avg(total_requests)) as avg_per_agency
+FROM agency_totals;
